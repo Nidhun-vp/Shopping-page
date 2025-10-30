@@ -5,7 +5,7 @@ function Footer() {
   return (
     
     <footer className='footer'>
-        &copy; Quickart {new Date().getFullYear()}
+        &copy; e-commerce-site{new Date().getFullYear()}
 
     </footer>
   )

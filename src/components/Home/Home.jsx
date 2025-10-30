@@ -1,65 +1,58 @@
-import React, { useState,useEffect } from 'react';
-import './Home.css'
-import { getAllProducts } from '../../ApiService/api';
-import { Link } from 'react-router-dom';
-
-
+import React, { useState, useEffect } from "react";
+import "./Home.css";
+import { getAllProducts } from "../../ApiService/api";
+import { Link } from "react-router-dom";
 
 function Home() {
-    const [products,setProducts]=useState([])
+  const [products, setProducts] = useState([]);
 
-    useEffect(() => {
-       
-      const fetchproducts =async()=>{
-        const data = await getAllProducts();
-      console.log(data,"data")
-      setProducts(data)
-      }
-            
-    fetchproducts();
-      
-    },[])
-    
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const data = await getAllProducts();
+      setProducts(data);
+    };
+    fetchProducts();
+  }, []);
 
   return (
-  <div className='product-grid'>
-   {
-    products.map((product)=>(
-    <div className="product" key={product.id}>
-       <img src={product.image} alt="alternative"/>
-       <h2>{product.title}</h2>
-       <p>
-         <span className='price'>${product.price}</span>
-       </p>
-       <Link to={`/product/${product.id}`}>
-       <button>Product Details</button>
-      </Link>
-
+    <div className="product-grid">
+      {products.length === 0 ? (
+        <p>Loading products...</p>
+      ) : (
+        products.map((product, index) => (
+          <div
+            className="product"
+            key={index}
+            style={
+              product.id
+                ? {}
+                : {
+                    border: "2px solid gold",
+                    backgroundColor: "#fff7df",
+                    borderRadius: "10px",
+                  }
+            }
+          >
+            <img
+              src={product.image || "https://via.placeholder.com/150"}
+              alt={product.title}
+            />
+            <h2>{product.title}</h2>
+            <p>
+              <span className="price">${product.price}</span>
+            </p>
+            {product.id ? (
+              <Link to={`/product/${product.id}`}>
+                <button>Product Details</button>
+              </Link>
+            ) : (
+              <button disabled>Custom Product (No Details)</button>
+            )}
+          </div>
+        ))
+      )}
     </div>
-
-    ))
-   }
-      
-
-      
-        
-      
-    <div className="product">
-       <img src=" " alt="alternative"/>
-       <h2>Sample</h2>
-       <p>
-         <span className='price'>10</span>
-       </p>
-       <button>Product Details</button>
-
-
-    </div>
-
-
-
-
-  </div>
-  )
+  );
 }
 
-export default Home
+export default Home;
