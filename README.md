@@ -1,16 +1,66 @@
 # React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+# Shopping Page – React E-Commerce Site
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A modern E-Commerce web app built using React.js and the FakeStore API, allowing users to browse, view, add, edit, and delete products.
+This project also includes a custom product form for adding your own products that appear instantly on the homepage.
 
-## React Compiler
+-Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✅ Fetches real products using FakeStore API
+✅ View detailed product information
+✅ Add new products dynamically (stored locally)
+✅ Edit and delete custom-added products
+✅ Clean and responsive UI
+✅ Implemented with React Router for navigation
 
-## Expanding the ESLint configuration
+-Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Frontend: React.js, HTML5, CSS3
+
+Routing: React Router DOM
+
+API: FakeStore API
+
+State Management: useState, useEffect hooks
+
+Data Storage: LocalStorage (for added products)
+
+📁 Folder Structure
+Shopping-page/
+├── src/
+│   ├── ApiService/
+│   │   └── api.jsx
+│   ├── components/
+│   │   ├── Header/
+│   │   │   └── Header.jsx
+│   │   ├── Home/
+│   │   │   └── Home.jsx
+│   │   ├── ProductDetails/
+│   │   │   └── ProductDetails.jsx
+│   │   ├── Footer/
+│   │   │   └── Footer.jsx
+│   │   └── AddProduct/
+│   │       └── AddProduct.jsx
+│   ├── layout/
+│   │   └── RoutesLayout.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── public/
+├── package.json
+└── README.md
+
+-Installation & Setup
+# Clone the repository
+git clone https://github.com/Nidhun-vp/Shopping-page.git
+
+# Navigate into the project directory
+cd Shopping-page
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
